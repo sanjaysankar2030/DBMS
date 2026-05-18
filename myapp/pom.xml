@@ -1,70 +1,44 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+package com.myapp.servlet;
 
-    <groupId>com.myapp</groupId>
-    <artifactId>myapp</artifactId>
-    <version>1.0-SNAPSHOT</version>
-    <packaging>war</packaging>
+import com.myapp.util.OTPUtil;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import java.io.IOException;
 
-    <properties>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
-    </properties>
+/**
+ * ResendOTPServlet.java
+ * ────────────────────────────────────────────
+ * Called when user clicks "Resend OTP" on verify-otp.jsp
+ * Generates a new OTP and sends it to their inbox again.
+ */
+@WebServlet("/resend-otp")
+public class ResendOTPServlet extends HttpServlet {
 
-    <dependencies>
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
-        <!-- Jakarta Servlet API -->
-        <dependency>
-            <groupId>jakarta.servlet</groupId>
-            <artifactId>jakarta.servlet-api</artifactId>
-            <version>6.0.0</version>
-            <scope>provided</scope>
-        </dependency>
+        HttpSession session = request.getSession(false);
 
-        <!-- Jakarta JSP API -->
-        <dependency>
-            <groupId>jakarta.servlet.jsp</groupId>
-            <artifactId>jakarta.servlet.jsp-api</artifactId>
-            <version>3.1.0</version>
-            <scope>provided</scope>
-        </dependency>
+        if (session == null || session.getAttribute("pendingUserEmail") == null) {
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
+            return;
+        }
 
-        <!-- MySQL Connector -->
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.3.0</version>
-        </dependency>
+        String email = (String) session.getAttribute("pendingUserEmail");
 
-        <!-- BCrypt for password hashing -->
-        <dependency>
-            <groupId>org.mindrot</groupId>
-            <artifactId>jbcrypt</artifactId>
-            <version>0.4</version>
-        </dependency>
-
-        <!-- JavaMail for sending OTP emails -->
-        <dependency>
-            <groupId>com.sun.mail</groupId>
-            <artifactId>jakarta.mail</artifactId>
-            <version>2.0.1</version>
-        </dependency>
-
-    </dependencies>
-
-    <build>
-        <finalName>myapp</finalName>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-war-plugin</artifactId>
-                <version>3.3.2</version>
-            </plugin>
-        </plugins>
-    </build>
-
-</project>
+        try {
+            OTPUtil.generateAndSendOTP(email);
+            // Redirect back to verify page with success flag
+            response.sendRedirect(request.getContextPath() + "/verify-otp.jsp?resent=true");
+        } catch (Exception e) {
+            e.printStackTrace();
+            request.setAttribute("error", "Failed to resend OTP. Please try again.");
+            request.getRequestDispatcher("/verify-otp.jsp").forward(request, response);
+        }
+    }
+}
