@@ -21,6 +21,12 @@
         .icon { font-size: 52px; margin-bottom: 16px; }
         h2 { color: #333; margin-bottom: 8px; }
         .subtitle { color: #666; margin-bottom: 28px; font-size: 14px; line-height: 1.5; }
+        .otp-display {
+            background: #E3F2FD; color: #1565C0;
+            padding: 16px; border-radius: 8px;
+            font-size: 28px; font-weight: 700;
+            letter-spacing: 10px; margin-bottom: 20px;
+        }
         input[name="otp"] {
             width: 100%; padding: 16px; border: 1.5px solid #ddd;
             border-radius: 8px; font-size: 28px; text-align: center;
@@ -43,13 +49,20 @@
 </head>
 <body>
 <div class="card">
-    <div class="icon">📧</div>
-    <h2>Check Your Email</h2>
+    <div class="icon">🔐</div>
+    <h2>Enter Your OTP</h2>
     <p class="subtitle">
-        We sent a 6-digit OTP to your email address.<br>
-        Enter it below to complete login.
+        Use the OTP below to complete your login.<br>
+        It is valid for one use only.
     </p>
 
+    <%-- Display generated OTP on screen --%>
+    <% String generatedOTP = (String) session.getAttribute("generatedOTP"); %>
+    <% if (generatedOTP != null) { %>
+        <div class="otp-display">Your OTP: <%= generatedOTP %></div>
+    <% } %>
+
+    <%-- Display error if OTP was wrong --%>
     <% String error = (String) request.getAttribute("error"); %>
     <% if (error != null) { %>
         <div class="alert error"><%= error %></div>
@@ -67,3 +80,9 @@
 </div>
 </body>
 </html>
+<!--
+ mvn clean package
+cp target/myapp.war apache-tomcat-10.1.55/webapps/
+./apache-tomcat-10.1.55/bin/shutdown.sh
+./apache-tomcat-10.1.55/bin/startup.sh
+-->

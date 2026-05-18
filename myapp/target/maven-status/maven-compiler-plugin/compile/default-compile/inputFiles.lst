@@ -1,0 +1,7 @@
+/workspaces/DBMS/myapp/src/main/java/com/myapp/db/DBConnection.java
+/workspaces/DBMS/myapp/src/main/java/com/myapp/servlet/LoginServlet.java
+/workspaces/DBMS/myapp/src/main/java/com/myapp/servlet/LogoutServlet.java
+/workspaces/DBMS/myapp/src/main/java/com/myapp/servlet/SignupServlet.java
+/workspaces/DBMS/myapp/src/main/java/com/myapp/servlet/VerifyOTPServlet.java
+/workspaces/DBMS/myapp/src/main/java/com/myapp/util/OTPUtil.java
+/workspaces/DBMS/myapp/src/main/java/com/myapp/util/SendEmail.java

@@ -13,8 +13,8 @@ import java.util.Properties;
  */
 public class SendEmail {
 
-    private static final String FROM_EMAIL     = "youremail@gmail.com"; // ← your Gmail
-    private static final String EMAIL_PASSWORD = "your-app-password";   // ← 16-char App Password
+    private static final String FROM_EMAIL     = "sanjaysankar2030@gmail.com"; // ← your Gmail
+    private static final String EMAIL_PASSWORD = "Sanvat203";   // ← 16-char App Password
 
     public static void send(String toEmail, String subject, String body)
             throws MessagingException {

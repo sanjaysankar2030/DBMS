@@ -1,0 +1,4 @@
+mvn clean package
+cp target/myapp.war apache-tomcat-10.1.55/webapps/
+./apache-tomcat-10.1.55/bin/shutdown.sh
+./apache-tomcat-10.1.55/bin/startup.sh
